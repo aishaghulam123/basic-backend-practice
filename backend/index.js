@@ -38,6 +38,11 @@ app.use("/api/user", userRoutes);
 //   http://localhost:5000/api/admin/users (sirf admin)
 app.use("/api/admin", adminRoutes);
 
-app.listen(process.env.PORT || 5000, () =>
-    console.log(`Server is running on port ${process.env.PORT || 5000}`)
-);
+// local par server chalega, Vercel par nahi (wahan app export hoti hai)
+if (!process.env.VERCEL) {
+    app.listen(process.env.PORT || 5000, () =>
+        console.log(`Server is running on port ${process.env.PORT || 5000}`)
+    );
+}
+
+export default app;
